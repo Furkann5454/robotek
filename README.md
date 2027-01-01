@@ -1,44 +1,44 @@
-# FATİH ROBOTEK
-[Görev başlatıcıları](ROBOTEK/) · [Uçuş ayarları](fatih_robotek/ayarlar.py) · [Saha ölçümleri](docs/) · [Testler](tests/)
+# FATIH ROBOTEK
+[Mission launchers](ROBOTEK/) · [Flight settings](fatih_robotek/ayarlar.py) · [Field logs](docs/) · [Tests](tests/)
 
-DroneKit ve MAVLink ile dört hedef arasında uçuş, iniş ve başlangıç noktasına (HOME) dönüş görevlerini yöneten Python projesi. İki görev akışı aynı saha ayarlarını kullanır.
+Python flight software using DroneKit and MAVLink to manage autonomous flight, landing, and return-to-HOME missions across four targets. Both mission workflows share the same field configuration.
 
-| Başlatıcı | İniş yöntemi | Hedef sırası | Tur |
+| Launcher | Landing method | Target sequence | Laps |
 | --- | --- | --- | --- |
-| [ArduPilot LAND](ROBOTEK/Robotek_Ardupilot_Land.py) | Doğrudan LAND | 1 → 2 → 3 → 4 | 4 |
-| [SimpleGoto](ROBOTEK/Robotek_Simplegoto_land.py) | GUIDED ile alçalma, ardından LAND | 1 → 2 → 3 → 4 | 3 |
-| [Alternatif başlangıçlar](ROBOTEK/Inemezsek/) | Doğrudan LAND | Dosyada seçilen hedeften başlayarak dört hedef | 3 |
+| [ArduPilot LAND](ROBOTEK/Robotek_Ardupilot_Land.py) | Direct LAND | 1 -> 2 -> 3 -> 4 | 4 |
+| [SimpleGoto](ROBOTEK/Robotek_Simplegoto_land.py) | Descend in GUIDED, then LAND | 1 -> 2 -> 3 -> 4 | 3 |
+| [Alternative starts](ROBOTEK/Inemezsek/) | Direct LAND | Four targets starting from the selected point | 3 |
 
-Her hedefin ardından araç HOME'a döner. Örneğin `uce_basarisiz_inis.py` sırasıyla 3, 4, 1 ve 2 numaralı hedefleri ziyaret eder. Alternatif başlangıç dosyaları operatör tarafından ayrı çalıştırılır.
+After each target, the vehicle returns to HOME. For example, `uce_basarisiz_inis.py` visits targets 3, 4, 1, and 2 in order. Alternative startup scripts are run separately by the operator.
 
-## Kodda nereden başlamalı?
+## Where to start in the code
 
-| Konu | Dosya |
+| Topic | File |
 | --- | --- |
-| Bağlantı adresi, koordinatlar, uçuş eşikleri | [ayarlar.py](fatih_robotek/ayarlar.py) |
-| Bağlantı, rota ve tur döngüsü | [uygulama.py](fatih_robotek/uygulama.py) |
-| GPS ve EKF kontrolü, HOME, MAVLink komutları | [hazirlik.py](fatih_robotek/hazirlik.py) ve [arac.py](fatih_robotek/arac.py) |
-| Kalkış, hedefe ulaşma ve stabilizasyon | [seyir.py](fatih_robotek/seyir.py) ve [konum.py](fatih_robotek/konum.py) |
-| İrtifa ve mesafe kontrolleri, RTL ve LAND kararları | [guvenlik.py](fatih_robotek/guvenlik.py) |
-| Hedef sırası ve operatör komutları | [gorevler/](fatih_robotek/gorevler/) ve [operator.py](fatih_robotek/operator.py) |
-| İniş yöntemleri | [inis/](fatih_robotek/inis/) |
-| GPS örnekleme | [GPS başlatıcısı](GPS_Alma/GPS_Al.py) ve [gps.py](fatih_robotek/gps.py) |
+| Connection string, coordinates, flight thresholds | [ayarlar.py](fatih_robotek/ayarlar.py) |
+| Connection, routing, and lap loop | [uygulama.py](fatih_robotek/uygulama.py) |
+| GPS/EKF checks, HOME, MAVLink commands | [hazirlik.py](fatih_robotek/hazirlik.py) and [arac.py](fatih_robotek/arac.py) |
+| Takeoff, target approach, and stabilization | [seyir.py](fatih_robotek/seyir.py) and [konum.py](fatih_robotek/konum.py) |
+| Altitude/distance checks, RTL and LAND decisions | [guvenlik.py](fatih_robotek/guvenlik.py) |
+| Target sequence and operator controls | [gorevler/](fatih_robotek/gorevler/) and [operator.py](fatih_robotek/operator.py) |
+| Landing strategies | [inis/](fatih_robotek/inis/) |
+| GPS sampling | [GPS launcher](GPS_Alma/GPS_Al.py) and [gps.py](fatih_robotek/gps.py) |
 
-Eski denemeler [Yedekler/](Yedekler/) klasöründe, saha ölçümleri [docs/saha_konumlar.txt](docs/saha_konumlar.txt) dosyasındadır. Aktif görevler koordinatları doğrudan `ayarlar.py` dosyasından okur.
+Legacy scripts live in [Yedekler/](Yedekler/) and raw field measurements live in [docs/saha_konumlar.txt](docs/saha_konumlar.txt). Active missions read coordinates directly from `ayarlar.py`.
 
-## Yerel kontrol
+## Local check
 
-Klavye girişi için POSIX terminali gerekir. Depo kökünde, DroneKit ile uyumlu bir Python ortamında aşağıdaki komutlarla bağımlılıkları kurup araç bağlantısı açmadan testleri çalıştırabilirsiniz.
+A POSIX terminal is required for keyboard input. From the repository root in a DroneKit-compatible Python environment, install dependencies and run unit tests without connecting to a vehicle:
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests -v
 ```
 
-## Çalıştırmadan önce
+## Before running
 
-- Başlatıcılar varsayılan olarak gerçek araç adresine bağlanır. Bağlantı adresini, HOME ve hedef koordinatlarını kontrol edin. Önce bir simülatörde doğrulayın.
-- Başlatıcıyı tek başına kopyalamayın. Yanında depo dizin yapısı ve `fatih_robotek/` paketi bulunmalıdır.
-- Bağlantı kurulduktan sonra `b` görevi başlatır. Doğrudan LAND akışında inişten sonraki beş saniye içinde `r` aynı hedefi, `h` HOME'u tekrar seçer.
-- Mevcut davranışta bir tur başarısız olsa bile dış döngü sonraki turu başlatabilir. Ctrl+C bağlantıyı kapatır ve uçuş modunu değiştirmez.
-- GPS koordinatı eksikse ArduPilot seyir döngüsü yeni ölçümü bekler. SimpleGoto aynı bekleme kontrolünü içermez. İki profilin kalkış sırasında DISARM kontrolleri de farklıdır.
+- Launchers connect to the real vehicle address by default. Double-check connection string, HOME, and target coordinates, and validate in a simulator first.
+- Do not copy a launcher script alone; keep the repository directory layout and `fatih_robotek/` package alongside it.
+- After connecting, press `b` to start the mission. In the direct LAND workflow, pressing `r` within five seconds after landing retries the same target, and `h` selects HOME again.
+- Even if a lap fails, the outer loop may continue to the next lap. `Ctrl+C` closes the connection without changing flight mode.
+- If a GPS reading is missing, the ArduPilot navigation loop waits for a new fix. SimpleGoto does not include the same wait check, and DISARM checks during takeoff differ between the two profiles.
