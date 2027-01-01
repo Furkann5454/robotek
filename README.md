@@ -11,6 +11,25 @@ Python flight software using DroneKit and MAVLink to manage autonomous flight, l
 
 After each target, the vehicle returns to HOME. For example, `uce_basarisiz_inis.py` visits targets 3, 4, 1, and 2 in order. Alternative startup scripts are run separately by the operator.
 
+## Mission Flow
+
+```mermaid
+flowchart LR
+    START["Connect & Config (ayarlar.py)"] --> PRE["GPS & EKF Check (hazirlik.py)"]
+    PRE --> OP{"Operator: press 'b'"}
+    OP --> TO["Takeoff (seyir.py)"]
+    TO --> NAV["Fly to Target 1 -> 2 -> 3 -> 4"]
+    NAV --> LAND{"Landing Profile (inis/)"}
+    LAND -->|"ArduPilot"| L1["Direct LAND"]
+    LAND -->|"SimpleGoto"| L2["GUIDED Descend -> LAND"]
+    L1 --> KEY{"5s Window: 'r' retry / 'h' HOME"}
+    L2 --> HOME["Return to HOME (RTL / LAND)"]
+    KEY --> HOME
+    HOME --> NEXT{"Next Lap?"}
+    NEXT -->|"Yes"| TO
+    NEXT -->|"Done"| END["Mission Complete"]
+```
+
 ## Where to start in the code
 
 | Topic | File |
