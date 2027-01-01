@@ -1,5 +1,4 @@
-# Saha ölçümleri
+# Field Measurements
 
-[saha_konumlar.txt](saha_konumlar.txt) farklı denemelerde kaydedilen ham GPS ölçümlerini içerir.
-Bu dosyadaki değişiklikler görev rotasını etkilemez. Uçuş yazılımı başlangıç noktasını
-(`HOME_NOKTASI`) ve hedefleri (`GOREV_NOKTALARI`) [ayarlar.py](../fatih_robotek/ayarlar.py) dosyasından okur.
+[saha_konumlar.txt](saha_konumlar.txt) stores raw GPS measurements recorded during field tests.
+Editing this file does not change the active flight route. The software reads `HOME_NOKTASI` and `GOREV_NOKTALARI` directly from [ayarlar.py](../fatih_robotek/ayarlar.py).
