@@ -1,5 +1,4 @@
-# Önceki uçuş yazılımları
+# Previous Flight Scripts
 
-Bu klasörde modüler yapıya geçilmeden önceki beş Python betiği saklanır.
-Güncel görevleri incelemek için [uçuş modüllerine](../fatih_robotek/),
-başlatıcılar için [ROBOTEK klasörüne](../ROBOTEK/) bakabilirsiniz.
+This folder archives five Python scripts from before the modular refactor.
+For the current missions, see the [flight modules](../fatih_robotek/) and [ROBOTEK launchers](../ROBOTEK/).
